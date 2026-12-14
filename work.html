@@ -8,377 +8,70 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --bg: #050507;
-      --surface: #0e1015;
-      --surface-elevated: #14171f;
-      --border: #1e222d;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-    }
-
+    :root { --bg: #050507; --surface: #0e1015; --surface-elevated: #14171f; --border: #1e222d; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
-
-    /* Top Site Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      border-bottom: 1px solid var(--border);
-      background: rgba(5, 5, 7, 0.92);
-      backdrop-filter: blur(14px);
-    }
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 1.2rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo {
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-    }
-    nav {
-      display: flex;
-      gap: 2.25rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-    nav a {
-      color: var(--muted);
-      transition: color 0.2s ease;
-      position: relative;
-    }
+    header { position: sticky; top: 0; z-index: 60; border-bottom: 1px solid var(--border); background: rgba(5,5,7,0.92); backdrop-filter: blur(14px); }
+    .nav-container { max-width: 1140px; margin: 0 auto; padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 700; letter-spacing: 0.14em; font-size: 0.9rem; text-transform: uppercase; }
+    nav { display: flex; gap: 2.25rem; font-size: 0.9rem; font-weight: 500; }
+    nav a { color: var(--muted); position: relative; }
     nav a:hover, nav a.active { color: var(--text); }
-    nav a.active::after {
-      content: '';
-      position: absolute;
-      bottom: -6px;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background: var(--text);
-    }
-
-    /* Sticky Project Jump-Tabs Bar */
-    .project-tabs-bar {
-      position: sticky;
-      top: 61px;
-      z-index: 50;
-      background: rgba(14, 16, 21, 0.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .tabs-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0.8rem 1.5rem;
-      display: flex;
-      gap: 0.65rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    nav a.active::after { content: ''; position: absolute; bottom: -6px; left: 0; right: 0; height: 1.5px; background: var(--text); }
+    .project-tabs-bar { position: sticky; top: 61px; z-index: 50; background: rgba(14,16,21,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .tabs-inner { max-width: 1140px; margin: 0 auto; padding: 0.8rem 1.5rem; display: flex; align-items: center; gap: 0.65rem; overflow-x: auto; scrollbar-width: none; }
     .tabs-inner::-webkit-scrollbar { display: none; }
-    .tab-pill {
-      white-space: nowrap;
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      transition: all 0.2s ease;
-    }
-    .tab-pill:hover, .tab-pill.active {
-      color: var(--bg);
-      background: var(--text);
-      border-color: var(--text);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem 6.5rem;
-    }
-    .page-header {
-      margin-bottom: 4rem;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.85rem;
-    }
-    .page-header p {
-      color: var(--muted);
-      max-width: 680px;
-      font-size: 1.05rem;
-    }
-
-    /* Single-Scrolling Project Blocks */
-    .project-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5.5rem;
-    }
-    .project-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2.75rem;
-      scroll-margin-top: 130px;
-    }
-
-    .project-header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.75rem;
-      margin-bottom: 2rem;
-    }
-    .project-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-    .project-index {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-    }
-    .project-partners {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .project-header h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      margin-bottom: 0.5rem;
-    }
-    .project-role {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    /* Editorial Copy Grid */
-    .copy-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.75rem;
-      margin-bottom: 2.5rem;
-    }
-    .copy-col h3 {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 0.85rem;
-    }
-    .copy-col p {
-      color: #e2e8f0;
-      font-size: 0.98rem;
-      line-height: 1.72;
-    }
-    .insights-box {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.5rem;
-    }
-    .insights-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-    .insights-list li {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      line-height: 1.55;
-      padding-left: 1rem;
-      border-left: 2px solid var(--accent);
-    }
-    .insights-list strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .external-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 1.25rem;
-      padding: 0.6rem 1.1rem;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
-      transition: border-color 0.2s ease;
-    }
+    .tab-pill { display: inline-block; white-space: nowrap; padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500; color: var(--muted); background: var(--bg); border: 1px solid var(--border); transition: all 0.2s ease; }
+    .tab-pill:hover, .tab-pill.active { color: var(--bg); background: var(--text); border-color: var(--text); }
+    .container { max-width: 1140px; margin: 0 auto; padding: 4.5rem 1.5rem 6.5rem; }
+    .page-header { margin-bottom: 4rem; }
+    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.85rem; }
+    .page-header p { color: var(--muted); max-width: 680px; font-size: 1.05rem; }
+    .project-list { display: flex; flex-direction: column; gap: 5.5rem; }
+    .project-block { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2.75rem; scroll-margin-top: 130px; }
+    .project-header { border-bottom: 1px solid var(--border); padding-bottom: 1.75rem; margin-bottom: 2rem; }
+    .project-meta-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .project-index { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+    .project-partners { font-size: 0.82rem; color: var(--muted); }
+    .project-header h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.75rem, 3.2vw, 2.35rem); font-weight: 700; margin-bottom: 0.5rem; }
+    .project-role { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+    .copy-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.75rem; margin-bottom: 2.5rem; }
+    .copy-col h3 { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 0.85rem; }
+    .copy-col p { color: #e2e8f0; font-size: 0.98rem; line-height: 1.72; }
+    .insights-box { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem; }
+    .insights-list { list-style: none; display: flex; flex-direction: column; gap: 0.95rem; }
+    .insights-list li { font-size: 0.92rem; color: #cbd5e1; line-height: 1.55; padding-left: 1rem; border-left: 2px solid var(--accent); }
+    .insights-list strong { color: var(--text); font-weight: 600; }
+    .external-link-btn { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; padding: 0.6rem 1.1rem; border-radius: 4px; font-size: 0.85rem; font-weight: 500; background: var(--surface-elevated); border: 1px solid var(--border); color: var(--text); }
     .external-link-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Media Showcase: Responsive YouTube Embeds -> Photo Gallery */
-    .media-showcase {
-      display: flex;
-      flex-direction: column;
-      gap: 1.35rem;
-    }
-    .media-tier-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: -0.65rem;
-    }
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.25rem;
-    }
-    .hero-video-wrapper {
-      width: 100%;
-      background: #000;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      position: relative;
-    }
-    .embed-responsive {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      height: 0;
-      background: #090a0e;
-    }
-    .embed-responsive iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .video-caption {
-      padding: 0.65rem 1rem;
-      background: var(--surface-elevated);
-      border-top: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1rem;
-    }
-    .photo-item {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .photo-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
+    .media-showcase { display: flex; flex-direction: column; gap: 1.35rem; }
+    .media-tier-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-bottom: -0.65rem; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; }
+    .hero-video-wrapper { width: 100%; background: #000; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .embed-responsive { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; background: #090a0e; }
+    .embed-responsive iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .video-caption { padding: 0.65rem 1rem; background: var(--surface-elevated); border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .photo-item { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 10; }
+    .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
     .photo-item:hover img { transform: scale(1.02); }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.25rem 1.5rem;
-      background: var(--bg);
-    }
-    .footer-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .socials {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.75rem;
-      color: var(--text);
-      font-weight: 500;
-    }
+    footer { border-top: 1px solid var(--border); padding: 2.25rem 1.5rem; background: var(--bg); }
+    .footer-inner { max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; color: var(--muted); }
+    .socials { display: flex; flex-wrap: wrap; gap: 1.75rem; color: var(--text); font-weight: 500; }
     .socials a:hover { color: var(--accent); }
-
-    @media (max-width: 860px) {
-      .copy-grid { grid-template-columns: 1fr; gap: 1.75rem; }
-      .project-block { padding: 1.75rem; }
-      .video-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 860px) { .copy-grid { grid-template-columns: 1fr; } .project-block { padding: 1.75rem; } .video-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-
   <header>
     <div class="nav-container">
       <a href="index.html" class="logo">McCarty Maxwell</a>
-      <nav>
-        <a href="index.html">About</a>
-        <a href="work.html" class="active">My Work</a>
-      </nav>
+      <nav><a href="index.html">About</a><a href="work.html" class="active">My Work</a></nav>
     </div>
   </header>
-
   <div class="project-tabs-bar">
     <div class="tabs-inner">
       <a href="#first-light" class="tab-pill active">01. First Light</a>
@@ -389,275 +82,212 @@
       <a href="#black-ops-7" class="tab-pill">06. Black Ops 7</a>
       <a href="#att-vrchat" class="tab-pill">07. AT&amp;T VRChat</a>
       <a href="#g2-esports" class="tab-pill">08. G2 Esports</a>
-Use code with caution.
-09. T1 Chairs
-
-Selected Portfolio
-My Work
-Use the tabs above to jump to a specific partnership or activation, or scroll through the complete archive below.
-01 / Herman Miller Gaming
-Amazon • IO Interactive • Aston Martin • Omega • Range Rover • Jaguar • NVIDIA • Coca-Cola
-
-007 First Light × Herman Miller Gaming
-Role: Partnership Lead (Sourcing, Negotiation & End-to-End Execution)
-Executive Summary
-To align Herman Miller Gaming with the luxury heritage of the James Bond franchise, I sourced, negotiated, and executed a full-funnel global partnership around Amazon and IO Interactive’s 007 First Light. Standing alongside blue-chip icons like Aston Martin, Omega, Range Rover, and NVIDIA, the collaboration spanned paid media, social engagement, endemic in-game integration, and live experiential retail. Working directly with IO Interactive, Amazon, and internal stakeholders from inception to launch, we placed the Embody Gaming Chair inside Bond’s bedroom—the primary spawn hub players load into—alongside 26 additional MillerKnoll portfolio pieces across the game world. The campaign culminated in a storefront takeover at the Herman Miller Atlanta retail location, recreating Bond’s bedroom for creator Agent00 to host the world-first gameplay stream, paired with interactive fan access and digital giveaways.
-Key Insights & Impact
-• Endemic High-Frequency Visibility: Anchoring the Embody Gaming Chair in Bond’s primary load-in space ensured repeated, organic brand exposure alongside 26 wider MillerKnoll catalog placements.
-• Tentpole Experiential & Broadcast Reach: The Atlanta storefront stream with Agent00 maintained +11% viewership compared to his average viewership, while social clips and earned media generated 3M+ impressions.
-• Cross-Stakeholder Deal Architecture: Bridged entertainment IP holders (Amazon), AAA developers (IO Interactive), and luxury co-sponsors into a cohesive omnichannel launch.
-Campaign Videos
-
-
-
-
-
-
-Campaign Recap Film — 007 First Light
-HD Video
-
-
-
-
-
-
-
-Atlanta Storefront Activation Clip
-HD Video
-
-
-Campaign Photography & In-Game Placements
-
-
-
-
-
-
-
-
-
-
-
-02 / Herman Miller Gaming
-Activision Blizzard • Treyarch • Call of Duty: Black Ops 6
-
-Call of Duty: Black Ops 6 × Herman Miller Gaming
-Role: Partnership Lead
-Executive Summary
-Born out of a multi-year relationship cultivated across two prior Call of Duty titles, this landmark collaboration began when Activision approached Herman Miller Gaming to integrate the Embody Gaming Chair directly into Call of Duty: Black Ops 6. Embedded naturally within the game’s modern-era maps—and featured as a playable prop in the widely popular Prop Hunt party game—the partnership also celebrated the launch of our first custom Embody Gaming Chairs with a community giveaway. Fans who participated in the giveaway unlocked free in-game aesthetics—including a custom calling card, gun charm, and emblem sticker crafted with art direction tailored to the core Call of Duty community. Across the campaign, we produced three bespoke custom-engineered Embody Gaming Chairs, unlocking a new lane of brand awareness and driving exponential growth across social and direct-to-consumer channels.
-Key Insights & Impact
-• Organic Environmental & Playable Integration: Placing the Embody Gaming Chair into standard multiplayer maps—and turning it into a playable asset in the Prop Hunt party game—earned overwhelmingly positive community reception.
-• Accessible Community Rewards: Offering free, fan-tailored in-game cosmetics (calling card, gun charm, and emblem sticker) alongside the custom chair giveaway created a second layer of organic visibility.
-• Multi-Title Relationship Equity & Growth: Cultivating trust with Activision over multiple Call of Duty cycles transformed a traditional sponsorship into a deep co-development partnership that exponentially accelerated social reach and email sign-ups.
-In-Game Map Placements & Community Cosmetics
-
-
-
-
-
-
-
-
-
-
-
-
-
-03 / Herman Miller Gaming
-GeoGuessr • GeoGuessr World Championship (Berlin)
-
-GeoGuessr × Herman Miller Gaming
-Role: Global Partnership Lead
-Executive Summary
-To expand Herman Miller Gaming’s reach beyond traditional shooter and MOBA demographics into a broader, culturally curious global audience, I led a multi-layered partnership around the GeoGuessr World Championship in Berlin. We outfitted the championship stage with Embody Gaming Chairs for the world’s top competitors and integrated a bespoke Embody victory animation directly into the GeoGuessr game store as a free unlockable item—featured both for everyday players and live tournament winners. Using the in-game animation as a creative anchor, we extended the partnership into the physical world through a regional out-of-home campaign across 40+ digital billboards throughout the Berlin transit network to reinforce Herman Miller Gaming’s European footprint.
-Key Insights & Impact
-• High-Retention Digital Integration: The custom Embody victory animation surpassed 90,000+ player downloads, maintaining an exceptional 70%+ active usage retention rate after unlocking.
-• Omnichannel European Brand Presence: Activated 40+ transit billboards across Berlin alongside championship stage integration to drive regional awareness and demonstrate global partnership management.
-• Non-Traditional Audience Expansion: Engaged a massive, non-traditional gaming vertical through an authentic, endemic in-game reward rather than disruptive advertising.
-Campaign Recap & In-Game Victory Animation
-
-
-
-
-
-
-Event & OOH Campaign Recap — GeoGuessr World Championship Berlin
-HD Video
-
-
-
-
-
-
-
-In-Game Embody Victory Animation — 90K+ Downloads & 70%+ Retention
-3D Animation
-
-
-Championship Stage & Guerrilla OOH Photography
-
-
-
-
-
-
-04 / Herman Miller Gaming
-Electronic Arts (EA) • Apex Legends Global Series (NA, EU & Asia)
-
-Apex Legends Global Series × Herman Miller Gaming
-Role: Global Partnership Lead (Sourcing, Negotiation, Logistics & Regional Marketing)
-Executive Summary
-Born from a shared commitment to competitive player health, sustainability, and ergonomic performance on the world’s biggest stages, I sourced, negotiated, and executed a multi-year global partnership between Herman Miller Gaming and Electronic Arts for the Apex Legends Global Series (ALGS). Spanning premier LAN tournaments across three continents—North America, Europe, and Asia—I managed bilateral deliverable negotiations, international product logistics, and culturally tailored marketing activations across major tour stops in Las Vegas, London, and Japan (Tokyo/Sapporo). To anchor the ALGS Championship, we engineered bespoke custom Embody Gaming Chairs showcased in a centerpiece arena display and produced exclusive content with the championship-winning roster.
-Key Insights & Impact
-• Tri-Continental Operations & Cultural Localization: Coordinated international freight, stage outfitting, and region-specific marketing strategies across NA, UK, and Japan—driving measurable lifts in local social following, web traffic, and retail store visits in Las Vegas, London, and Tokyo.
-• Championship Hardware & Winner Storytelling: Debuted custom-built ALGS Championship Embody chairs on-site and captured custom content with the winning team, generating sustained organic fan engagement.
-• Endemic Player-Health Positioning: Embedded ergonomic performance directly into the competitive Apex Legends ecosystem across tier-1 pros and international gaming communities.
-Global Series Video
-
-
-
-
-
-Global Series Recap — ALGS × Herman Miller Gaming (NA, EU & Asia)
-HD Video
-
-Championship Custom Hardware & Craft Details
-
-
-
-
-
-
-
-
-05 / Atlanta Esports Ventures
-Atlanta FaZe • Activision Blizzard (CDL) • SCUF Gaming • Mountain Dew GameFuel
-
-Atlanta FaZe Homestand — Call of Duty League
-Role: Event Lead (Venue Acquisition, Production, League Operations & Sponsor Activation)
-Executive Summary
-Serving as only the second live event in Call of Duty League history, the Atlanta FaZe Homestand set the cultural and operational benchmark for the franchised CDL era. As Event Lead managing a $1.5M budget, I oversaw the weekend from the ground up—securing the brand-new Gateway Center Arena for the inaugural event in the venue’s history, sourcing and managing the broadcast production partner, aligning directly with CDL league executives, and executing hospitality for eight competing pro franchises. Beyond the main stage, I architected a comprehensive Run of Show (RoS) and festival-style concourse featuring an in-venue barbershop, Mountain Dew GameFuel sampling, an interactive SCUF Gaming booth, a flagship retail merch store, and 100+ Call of Duty Challengers tournament stations.
-Key Insights & Impact
-• Record-Breaking Broadcast & Live Attendance: Launched Gateway Center Arena’s inaugural event on a $1.5M budget, drawing 5,000+ live attendees while the broadcast surpassed 135,000 viewers—setting a CDL viewership record that stood for over four years.
-• 360-Degree Sponsor & Fan Experience: Integrated high-traffic sponsor activations (SCUF Gaming, GameFuel), a live concourse barbershop, and full retail merchandising to maximize fan dwell time and partner ROI.
-• Pro-to-Amateur Ecosystem Scale: Hosted eight CDL pro rosters on the main stage alongside 100+ Challengers setups, uniting grassroots competitors and marquee broadcasts under one roof.
-Arena Production & Championship Moments
-
-
-
-
-
-
-06 / Herman Miller Gaming
-Activision Blizzard • Treyarch • Call of Duty: Black Ops 7
-
-Call of Duty: Black Ops 7 × Herman Miller Gaming
-Role: Partnership Lead
-Executive Summary
-Building on the commercial and cultural momentum of our Black Ops 6 collaboration, I led the subsequent Call of Duty: Black Ops 7 partnership to maximize brand awareness, owned-channel growth, and direct-to-consumer traffic. Centered around two bespoke custom-engineered Embody Gaming Chairs—including a flagship Black Ops 7 edition and a dedicated Zombies edition—the campaign leveraged high-impact social storytelling and dedicated web landing pages to convert franchise hype into measurable customer acquisition.
-Key Insights & Impact
-• Owned Audience & Lead Acceleration: Over the course of the Black Ops 7 season, partnership activations grew Herman Miller Gaming’s social following by 16%, lifted engagement rates by 31%, and captured 11,000+ new email sign-ups.
-• Halo Effect on Core Commercial Sales: Web traffic generated by fans visiting the site to view the two custom Black Ops 7 builds directly and positively lifted baseline sales of the inline Embody Gaming Chair.
-• Multi-Year Publisher Retention: Expanded a single-title collaboration into a recurring multi-title franchise partnership with Activision Blizzard.
-Custom Flagship & Zombies Edition Hardware
-
-
-
-
-
-
-
-
-07 / Wasserman
-AT&T • 100 Thieves • HBO Max • Groove Jones
-
-Wasserman × AT&T × 100 Thieves — VRChat Virtual World
-Role: Account Executive (Full-Scope Account Management, Developer Production & Partner Interfacing)
-Executive Summary
-Managing Wasserman’s premier gaming account, AT&T, alongside its flagship esports partnership with 100 Thieves, I led full-scope execution for a first-of-its-kind VRChat virtual world bridging mainstream entertainment, gaming, and streetwear culture. Built in collaboration with creative tech studio Groove Jones, the immersive environment featured an HBO Max virtual theater hosting early-access screenings of Dune and marquee titles, an interactive 100 Thieves Foundations apparel showroom linked directly to real-world e-commerce, a Family Feud-style interactive trivia arena, and custom virtual avatars of top 100 Thieves creators Valkyrae and NoahJ.
-Key Insights & Impact
-• Category-Leading Virtual Engagement: Surpassed 90,000+ downloads and held the #1 most-visited world spot across all of VRChat for 40 consecutive days post-launch.
-• Culture, Entertainment & Commerce Convergence: United early-access cinema (Dune / HBO Max), creator avatars (Valkyrae, NoahJ), interactive trivia, and shoppable 100 Thieves merch in one social VR destination.
-• End-to-End Multi-Stakeholder Delivery: Directed daily technical production sprints with Groove Jones while aligning brand, creative, and talent stakeholders across AT&T, 100 Thieves, and Wasserman.
-Virtual World Environments & Live Creator Integration
-
-
-
-
-
-
-
-
-08 / Herman Miller Gaming
-G2 Esports (Berlin HQ) • Forbes Feature
-
-G2 Esports × Herman Miller Gaming
-Role: Partnership Lead (Sourcing, Commercial Negotiation & Deliverable Activation)
-Executive Summary
-Headquartered in Berlin, G2 Esports served as Herman Miller Gaming’s flagship entry point into European esports and gaming culture. I sourced, negotiated, and activated multiple long-term renewal agreements with the organization, scaling our year-over-year presence across G2’s global competitive rosters and creator ecosystem. By deploying strategic contract structuring and value-based negotiation tactics tailored to our business objectives, I significantly reduced our partnership rights fees while simultaneously expanding total deliverables—securing prominent logo placement on official G2 pro jerseys, integration across all team content, and co-branded digital activations that funneled G2’s international fanbase into Herman Miller Gaming’s owned channels.
-Read Forbes Coverage →
-
-
-Key Insights & Impact
-• Commercial Fee Reduction & Deliverable Expansion: Restructured multi-year agreements to substantially lower annual rights fees while increasing deliverable volume—maximizing return on partnership spend.
-• European Market Beachhead: Anchored Herman Miller Gaming’s expansion into Berlin and wider EU markets through prominent pro jersey placement, custom product storytelling, and Forbes press coverage.
-• Organic Channel & Community Growth: Leveraged G2’s global social platforms and talent content to consistently grow Herman Miller Gaming’s owned European audience year over year.
-LAN Broadcast Placement & Talent Campaigns
-
-
-
-
-
-
-09 / Herman Miller Gaming
-Tarik • Kyedae • iiTzTimmy • Nickmercs • Mande
-
-1 of 1 Creator Custom Chairs × Herman Miller Gaming
-Role: Project Lead (Talent Sourcing, Design Facilitation & End-to-End Production)
-Executive Summary
-To showcase Herman Miller Gaming’s industrial design leadership and bespoke customization capabilities, I partnered with five of the most influential creators in gaming—Tarik, Kyedae, iiTzTimmy, Nickmercs, and Mande—to engineer one-of-a-kind, 1 of 1 Embody Gaming Chairs tailored to each creator’s personal brand. I led the initiative end-to-end: sourcing the talent roster, facilitating collaborative design sessions between the creators and our internal industrial design and engineering teams, and managing the full manufacturing and fulfillment lifecycle. Seeded directly to each creator for their daily broadcast setups, all five custom chairs remain active fixtures on their streams, generating sustained, organic brand visibility at the center of gaming culture.
-Key Insights & Impact
-• Sustained Organic Broadcast Placement: All five creators continue to use their bespoke Embody builds as their daily streaming chairs, delivering ongoing product visibility across millions of live broadcast hours without recurring media spend.
-• End-to-End Product & Talent Execution: Directed the entire lifecycle from talent acquisition and custom industrial design workshops through specialized manufacturing and delivery.
-• Bespoke Brand Storytelling: Turned industrial design craftsmanship into personal creative expression, reinforcing Herman Miller Gaming’s position as the gold standard for elite creators.
-1 of 1 Creator Studio Photography
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-← Back to About
-
-mccartymax31@gmail.com
-731.695.5096
-LinkedIn
-
-
-const sections = document.querySelectorAll('.project-block');
-const navPills = document.querySelectorAll('.tab-pill');
-window.addEventListener('scroll', () => {
-let current = '';
-sections.forEach(section => {
-const sectionTop = section.offsetTop - 180;
-if (window.scrollY >= sectionTop) {
-current = section.getAttribute('id');
-}
-});
-navPills.forEach(pill => {
-pill.classList.remove('active');
-if (pill.getAttribute('href') === #${current}) {
-pill.classList.add('active');
-}
-});
-});
+      <a href="#t1-chairs" class="tab-pill">09. T1 Chairs</a>
+    </div>
+  </div>
+  <main class="container">
+    <div class="page-header">
+      <span class="eyebrow">Selected Portfolio</span>
+      <h1>My Work</h1>
+      <p>Use the tabs above to jump to a specific partnership or activation, or scroll through the complete archive below.</p>
+    </div>
+    <div class="project-list">
+            <article id="first-light" class="project-block">
+        <div class="project-header">
+          <div class="project-meta-row"><span class="project-index">01 / Herman Miller Gaming</span><span class="project-partners">Amazon &bull; IO Interactive &bull; Aston Martin &bull; Omega &bull; Range Rover &bull; Jaguar &bull; NVIDIA &bull; Coca-Cola</span></div>
+          <h2>007 First Light &times; Herman Miller Gaming</h2>
+          <div class="project-role">Role: Partnership Lead (Sourcing, Negotiation &amp; End-to-End Execution)</div>
+        </div>
+        <div class="copy-grid">
+          <div class="copy-col"><h3>Executive Summary</h3><p>To align Herman Miller Gaming with the luxury heritage of the James Bond franchise, I sourced, negotiated, and executed a full-funnel global partnership around Amazon and IO Interactive’s <em>007 First Light</em>. Standing alongside blue-chip icons like Aston Martin, Omega, Range Rover, and NVIDIA, the collaboration spanned paid media, social engagement, endemic in-game integration, and live experiential retail. Working directly with IO Interactive, Amazon, and internal stakeholders from inception to launch, we placed the Embody Gaming Chair inside Bond’s bedroom—the primary spawn hub players load into—alongside 26 additional MillerKnoll portfolio pieces across the game world. The campaign culminated in a storefront takeover at the Herman Miller Atlanta retail location, recreating Bond’s bedroom for creator <strong>Agent00</strong> to host the world-first gameplay stream, paired with interactive fan access and digital giveaways.</p></div>
+          <div class="copy-col"><h3>Key Insights &amp; Impact</h3><div class="insights-box"><ul class="insights-list"><li><strong>Endemic High-Frequency Visibility:</strong> Anchoring the Embody Gaming Chair in Bond’s primary load-in space ensured repeated, organic brand exposure alongside 26 wider MillerKnoll catalog placements.</li><li><strong>Tentpole Experiential &amp; Broadcast Reach:</strong> The Atlanta storefront stream with Agent00 maintained <strong>+11% viewership compared to his average viewership</strong>, while social clips and earned media generated <strong>3M+ impressions</strong>.</li><li><strong>Cross-Stakeholder Deal Architecture:</strong> Bridged entertainment IP holders (Amazon), AAA developers (IO Interactive), and luxury co-sponsors into a cohesive omnichannel launch.</li></ul></div></div>
+        </div>
+        <div class="media-showcase">
+          <div class="media-tier-label">Campaign Videos</div>
+          <div class="video-grid">
+            <div class="hero-video-wrapper"><div class="embed-responsive"><iframe src="https://youtube.com" title="007 First Light Campaign Recap Film" allowfullscreen></iframe></div><div class="video-caption"><span>Campaign Recap Film — 007 First Light</span><span>HD Video</span></div></div>
+            <div class="hero-video-wrapper"><div class="embed-responsive"><iframe src="https://youtube.com" title="Atlanta Storefront Activation Clip" allowfullscreen></iframe></div><div class="video-caption"><span>Atlanta Storefront Activation Clip</span><span>HD Video</span></div></div>
+          </div>
+          <div class="media-tier-label">Campaign Photography &amp; In-Game Placements</div>
+          <div class="photo-grid">
+            <div class="photo-item"><img src="007-1.png" alt="007 First Light Legacy Edition Golden Gun Box" /></div>
+            <div class="photo-item"><img src="007-2.png" alt="In-game Embody Gaming Chair integration" /></div>
+            <div class="photo-item"><img src="007-3.png" alt="Atlanta Herman Miller Storefront Earn The Number installation" /></div>
+            <div class="photo-item"><img src="007-4.png" alt="Agent00 streaming world-first gameplay in Atlanta storefront" /></div>
+            <div class="photo-item"><img src="007-5.png" alt="In-game Cosm chair placement" /></div>
+            <div class="photo-item"><img src="007-6.png" alt="In-game Aeron chair placement" /></div>
+            <div class="photo-item"><img src="007-7.png" alt="Behind the scenes multi-monitor stream setup" /></div>
+            <div class="photo-item"><img src="007-8.png" alt="Fisheye interior of Atlanta storefront stream station" /></div>
+          </div>
+        </div>
+      </article>
+
+      <article id="black-ops-6" class="project-block">
+        <div class="project-header">
+          <div class="project-meta-row"><span class="project-index">02 / Herman Miller Gaming</span><span class="project-partners">Activision Blizzard &bull; Treyarch &bull; Call of Duty: Black Ops 6</span></div>
+          <h2>Call of Duty: Black Ops 6 &times; Herman Miller Gaming</h2>
+          <div class="project-role">Role: Partnership Lead</div>
+        </div>
+        <div class="copy-grid">
+          <div class="copy-col"><h3>Executive Summary</h3><p>Born out of a multi-year relationship cultivated across two prior <em>Call of Duty</em> titles, this landmark collaboration began when Activision approached Herman Miller Gaming to integrate the Embody Gaming Chair directly into <em>Call of Duty: Black Ops 6</em>. Embedded naturally within the game’s modern-era maps—and featured as a playable prop in the widely popular <strong>Prop Hunt party game</strong>—the partnership also celebrated the launch of our first custom Embody Gaming Chairs with a community giveaway. Fans who participated in the giveaway unlocked free in-game aesthetics—including a custom calling card, gun charm, and emblem sticker crafted with art direction tailored to the core <em>Call of Duty</em> community. Across the campaign, we produced <strong>three bespoke custom-engineered Embody Gaming Chairs</strong>, unlocking a new lane of brand awareness and driving exponential growth across social and direct-to-consumer channels.</p></div>
+          <div class="copy-col"><h3>Key Insights &amp; Impact</h3><div class="insights-box"><ul class="insights-list"><li><strong>Organic Environmental &amp; Playable Integration:</strong> Placing the Embody Gaming Chair into standard multiplayer maps—and turning it into a playable asset in the <em>Prop Hunt party game</em>—earned overwhelmingly positive community reception.</li><li><strong>Accessible Community Rewards:</strong> Offering free, fan-tailored in-game cosmetics (calling card, gun charm, and emblem sticker) alongside the custom chair giveaway created a second layer of organic visibility.</li><li><strong>Multi-Title Relationship Equity &amp; Growth:</strong> Cultivating trust with Activision over multiple <em>Call of Duty</em> cycles transformed a traditional sponsorship into a deep co-development partnership that exponentially accelerated social reach and email sign-ups.</li></ul></div></div>
+        </div>
+        <div class="media-showcase">
+          <div class="media-tier-label">In-Game Map Placements &amp; Community Cosmetics</div>
+          <div class="photo-grid">
+            <div class="photo-item"><img src="bo6-4.png" alt="Black Ops 6 command center" /></div>
+            <div class="photo-item"><img src="bo6-5.png" alt="Black Ops 6 industrial lab desk" /></div>
+            <div class="photo-item"><img src="bo6-6.png" alt="Black Ops 6 Bow research room" /></div>
+            <div class="photo-item"><img src="bo6-7.png" alt="Black Ops 6 operations room" /></div>
+            <div class="photo-item"><img src="bo6-8.png" alt="Black Ops 6 cooling sector" /></div>
+            <div class="photo-item"><img src="bo6-9.png" alt="Black Ops 6 tactical desk" /></div>
+            <div class="photo-item"><img src="bo6-10.png" alt="Black Ops 6 diagnostics console" /></div>
+            <div class="photo-item"><img src="bo6-1.png" alt="In-Game Embody Weapon Charm" /></div>
+            <div class="photo-item"><img src="bo6-2.png" alt="Custom Operator Emblem" /></div>
+            <div class="photo-item"><img src="bo6-3.png" alt="Custom Calling Card" /></div>
+          </div>
+        </div>
+      </article>
+<article id="geoguessr" class="project-block">
+        <div class="project-header">
+          <div class="project-meta-row"><span class="project-index">03 / Herman Miller Gaming</span><span class="project-partners">GeoGuessr &bull; GeoGuessr World Championship (Berlin)</span></div>
+          <h2>GeoGuessr &times; Herman Miller Gaming</h2>
+          <div class="project-role">Role: Global Partnership Lead</div>
+        </div>
+        <div class="copy-grid">
+          <div class="copy-col"><h3>Executive Summary</h3><p>To expand Herman Miller Gaming’s reach beyond traditional shooter and MOBA demographics into a broader, culturally curious global audience, I led a multi-layered partnership around the GeoGuessr World Championship in Berlin. We outfitted the championship stage with Embody Gaming Chairs for the world’s top competitors and integrated a bespoke Embody victory animation directly into the GeoGuessr game store as a free unlockable item—featured both for everyday players and live tournament winners. Using the in-game animation as a creative anchor, we extended the partnership into the physical world through a regional out-of-home campaign across 40+ digital billboards throughout the Berlin transit network to reinforce Herman Miller Gaming’s European footprint.</p></div>
+          <div class="copy-col"><h3>Key Insights &amp; Impact</h3><div class="insights-box"><ul class="insights-list"><li><strong>High-Retention Digital Integration:</strong> The custom Embody victory animation surpassed <strong>90,000+ player downloads</strong>, maintaining an exceptional <strong>70%+ active usage retention rate</strong> after unlocking.</li><li><strong>Omnichannel European Brand Presence:</strong> Activated <strong>40+ transit billboards</strong> across Berlin alongside championship stage integration to drive regional awareness and demonstrate global partnership management.</li><li><strong>Non-Traditional Audience Expansion:</strong> Engaged a massive, non-traditional gaming vertical through an authentic, endemic in-game reward rather than disruptive advertising.</li></ul></div></div>
+        </div>
+        <div class="media-showcase">
+          <div class="media-tier-label">Campaign Recap &amp; In-Game Victory Animation</div>
+          <div class="video-grid">
+            <div class="hero-video-wrapper"><div class="embed-responsive"><iframe src="https://youtube.com" title="GeoGuessr Berlin Recap" allowfullscreen></iframe></div><div class="video-caption"><span>Event &amp; OOH Campaign Recap — GeoGuessr Berlin</span><span>HD Video</span></div></div>
+            <div class="hero-video-wrapper"><div class="embed-responsive"><iframe src="https://youtube.com" title="GeoGuessr Victory Animation" allowfullscreen></iframe></div><div class="video-caption"><span>In-Game Embody Victory Animation — 90K+ Downloads</span><span>3D Animation</span></div></div>
+          </div>
+          <div class="media-tier-label">Championship Stage &amp; Guerrilla OOH Photography</div>
+          <div class="photo-grid">
+            <div class="photo-item"><img src="geoguessr-1.png" alt="Berlin street poster activation" /></div>
+            <div class="photo-item"><img src="geoguessr-2.png" alt="Embody spine detail" /></div>
+            <div class="photo-item"><img src="geoguessr-3.png" alt="GeoGuessr World Championship Berlin stage" /></div>
+          </div>
+        </div>
+      </article>
+
+      <article id="algs" class="project-block">
+        <div class="project-header">
+          <div class="project-meta-row"><span class="project-index">04 / Herman Miller Gaming</span><span class="project-partners">Electronic Arts (EA) &bull; Apex Legends Global Series (NA, EU &amp; Asia)</span></div>
+          <h2>Apex Legends Global Series &times; Herman Miller Gaming</h2>
+          <div class="project-role">Role: Global Partnership Lead (Sourcing, Negotiation, Logistics &amp; Regional Marketing)</div>
+        </div>
+        <div class="copy-grid">
+          <div class="copy-col"><h3>Executive Summary</h3><p>Born from a shared commitment to competitive player health, sustainability, and ergonomic performance on the world’s biggest stages, I sourced, negotiated, and executed a multi-year global partnership between Herman Miller Gaming and Electronic Arts for the Apex Legends Global Series (ALGS). Spanning premier LAN tournaments across three continents—North America, Europe, and Asia—I managed bilateral deliverable negotiations, international product logistics, and culturally tailored marketing activations across major tour stops in <strong>Las Vegas, London, and Japan (Tokyo/Sapporo)</strong>. To anchor the ALGS Championship, we engineered bespoke custom Embody Gaming Chairs showcased in a centerpiece arena display and produced exclusive content with the championship-winning roster.</p></div>
+          <div class="copy-col"><h3>Key Insights &amp; Impact</h3><div class="insights-box"><ul class="insights-list"><li><strong>Tri-Continental Operations &amp; Cultural Localization:</strong> Coordinated international freight, stage outfitting, and region-specific marketing strategies across NA, UK, and Japan—driving measurable lifts in local social following, web traffic, and retail store visits in Las Vegas, London, and Tokyo.</li><li><strong>Championship Hardware &amp; Winner Storytelling:</strong> Debuted custom-built ALGS Championship Embody chairs on-site and captured custom content with the winning team, generating sustained organic fan engagement.</li><li><strong>Endemic Player-Health Positioning:</strong> Embedded ergonomic performance directly into the competitive <em>Apex Legends</em> ecosystem across tier-1 pros and international gaming communities.</li></ul></div></div>
+        </div>
+        <div class="media-showcase">
+          <div class="media-tier-label">Global Series Video</div>
+          <div class="hero-video-wrapper"><div class="embed-responsive"><iframe src="https://youtube.com" title="ALGS Global Series Recap" allowfullscreen></iframe></div><div class="video-caption"><span>Global Series Recap — ALGS &times; Herman Miller Gaming (NA, EU &amp; Asia)</span><span>HD Video</span></div></div>
+          <div class="media-tier-label">Championship Custom Hardware &amp; Craft Details</div>
+          <div class="photo-grid">
+            <div class="photo-item"><img src="algs-1.png" alt="ALGS Champions Heirloom Embody" /></div>
+            <div class="photo-item"><img src="algs-2.png" alt="ALGS Predator charm detail" /></div>
+            <div class="photo-item"><img src="algs-3.png" alt="ALGS gold circuit spine" /></div>
+            <div class="photo-item"><img src="algs-4.png" alt="ALGS circuit board macro" /></div>
+            <div class="photo-item"><img src="algs-5.png" alt="Year 4 ALGS Champions Sapporo flatlay" /></div>
+          </div>
+        </div>
+      </article>
+
+      <article id="atl-homestand" class="project-block">
+        <div class="project-header">
+          <div class="project-meta-row"><span class="project-index">05 / Atlanta Esports Ventures</span><span class="project-partners">Atlanta FaZe &bull; Activision Blizzard (CDL) &bull; SCUF Gaming &bull; Mountain Dew GameFuel</span></div>
+          <h2>Atlanta FaZe Homestand — Call of Duty League</h2>
+          <div class="project-role">Role: Event Lead (Venue Acquisition, Production, League Operations &amp; Sponsor Activation)</div>
+        </div>
+        <div class="copy-grid">
+          <div class="copy-col"><h3>Executive Summary</h3><p>Serving as only the second live event in Call of Duty League history, the Atlanta FaZe Homestand set the cultural and operational benchmark for the franchised CDL era. As Event Lead managing a <strong>$1.5M budget</strong>, I oversaw the weekend from the ground up—securing the brand-new <strong>Gateway Center Arena</strong> for the inaugural event in the venue’s history, sourcing and managing the broadcast production partner, aligning directly with CDL league executives, and executing hospitality for eight competing pro franchises. Beyond the main stage, I architected a comprehensive Run of Show (RoS) and festival-style concourse featuring an in-venue barbershop, Mountain Dew GameFuel sampling, an interactive SCUF Gaming booth, a flagship retail merch store, and <strong>100+ Call of Duty Challengers tournament stations</strong>.</p></div>
+          <div class="copy-col"><h3>Key Insights &amp; Impact</h3><div class="insights-box"><ul class="insights-list"><li><strong>Record-Breaking Broadcast &amp; Live Attendance:</strong> Launched Gateway Center Arena’s inaugural event on a $1.5M budget, drawing <strong>5,000+ live attendees</strong> while the broadcast surpassed <strong>135,000 viewers—setting a CDL viewership record that stood for over four years</strong>.</li><li><strong>360-Degree Sponsor &amp; Fan Experience:</strong> Integrated high-traffic sponsor activations (SCUF Gaming, GameFuel), a live concourse barbershop, and full retail merchandising to maximize fan dwell time and partner ROI.</li><li><strong>Pro-to-Amateur Ecosystem Scale:</strong> Hosted eight CDL pro rosters on the main stage alongside <strong>100+ Challengers setups</strong>, uniting grassroots competitors and marquee broadcasts under one roof.</li></ul></div></div>
+        </div>
+        <div class="media-showcase">
+          <div class="media-tier-label">Arena Production &amp; Championship Moments</div>
+          <div class="photo-grid">
+            <div class="photo-item"><img src="homestand-1.png" alt="Atlanta FaZe trophy lift" /></div>
+            <div class="photo-item"><img src="homestand-2.png" alt="aBeZy player walkout" /></div>
+            <div class="photo-item"><img src="homestand-3.png" alt="Atlanta FaZe vs London Royal Ravens" /></div>
+          </div>
+        </div>
+      </article>
+<article id="black-ops-7" class="project-block">
+        <div class="project-header">
+          <div class="project-meta-row"><span class="project-index">06 / Herman Miller Gaming</span><span class="project-partners">Activision Blizzard &bull; Treyarch &bull; Call of Duty: Black Ops 7</span></div>
+          <h2>Call of Duty: Black Ops 7 &times; Herman Miller Gaming</h2>
+          <div class="project-role">Role: Partnership Lead</div>
+        </div>
+        <div class="copy-grid">
+          <div class="copy-col"><h3>Executive Summary</h3><p>Building on the commercial and cultural momentum of our <em>Black Ops 6</em> collaboration, I led the subsequent <em>Call of Duty: Black Ops 7</em> partnership to maximize brand awareness, owned-channel growth, and direct-to-consumer traffic. Centered around two bespoke custom-engineered Embody Gaming Chairs—including a flagship <em>Black Ops 7</em> edition and a dedicated <em>Zombies</em> edition—the campaign leveraged high-impact social storytelling and dedicated web landing pages to convert franchise hype into measurable customer acquisition.</p></div>
+          <div class="copy-col"><h3>Key Insights &amp; Impact</h3><div class="insights-box"><ul class="insights-list"><li><strong>Owned Audience &amp; Lead Acceleration:</strong> Over the course of the <em>Black Ops 7</em> season, partnership activations grew Herman Miller Gaming’s social following by <strong>16%</strong>, lifted engagement rates by <strong>31%</strong>, and captured <strong>11,000+ new email sign-ups</strong>.</li><li><strong>Halo Effect on Core Commercial Sales:</strong> Web traffic generated by fans visiting the site to view the two custom <em>Black Ops 7</em> builds directly and positively lifted baseline sales of the inline Embody Gaming Chair.</li><li><strong>Multi-Year Publisher Retention:</strong> Expanded a single-title collaboration into a recurring multi-title franchise partnership with Activision Blizzard.</li></ul></div></div>
+        </div>
+        <div class="media-showcase">
+          <div class="media-tier-label">Custom Flagship &amp; Zombies Edition Hardware</div>
+          <div class="photo-grid">
+            <div class="photo-item"><img src="bo7-5.png" alt="Black Ops 7 custom Embody spine" /></div>
+            <div class="photo-item"><img src="bo7-6.png" alt="Black Ops 7 custom Embody profile" /></div>
+            <div class="photo-item"><img src="bo7-1.png" alt="Black Ops 7 Zombies Embody front" /></div>
+            <div class="photo-item"><img src="bo7-2.png" alt="Zombies Mystery Box bunny charm" /></div>
+            <div class="photo-item"><img src="bo7-3.png" alt="Zombies rear skull spine" /></div>
+          </div>
+        </div>
+      </article>
+
+      <article id="att-vrchat" class="project-block">
+        <div class="project-header">
+          <div class="project-meta-row"><span class="project-index">07 / Wasserman</span><span class="project-partners">AT&amp;T &bull; 100 Thieves &bull; HBO Max &bull; Groove Jones</span></div>
+          <h2>Wasserman &times; AT&amp;T &times; 100 Thieves — VRChat Virtual World</h2>
+          <div class="project-role">Role: Account Executive (Full-Scope Account Management, Developer Production &amp; Partner Interfacing)</div>
+        </div>
+        <div class="copy-grid">
+          <div class="copy-col"><h3>Executive Summary</h3><p>Managing Wasserman’s premier gaming account, AT&amp;T, alongside its flagship esports partnership with <strong>100 Thieves</strong>, I led full-scope execution for a first-of-its-kind VRChat virtual world bridging mainstream entertainment, gaming, and streetwear culture. Built in collaboration with creative tech studio <strong>Groove Jones</strong>, the immersive environment featured an <strong>HBO Max virtual theater</strong> hosting early-access screenings of <em>Dune</em> and marquee titles, an interactive <strong>100 Thieves Foundations apparel showroom</strong> linked directly to real-world e-commerce, a <em>Family Feud</em>-style interactive trivia arena, and custom virtual avatars of top 100 Thieves creators <strong>Valkyrae</strong> and <strong>NoahJ</strong>.</p></div>
+          <div class="copy-col"><h3>Key Insights &amp; Impact</h3><div class="insights-box"><ul class="insights-list"><li><strong>Category-Leading Virtual Engagement:</strong> Surpassed <strong>90,000+ downloads</strong> and held the <strong>#1 most-visited world spot across all of VRChat for 40 consecutive days</strong> post-launch.</li><li><strong>Culture, Entertainment &amp; Commerce Convergence:</strong> United early-access cinema (<em>Dune</em> / HBO Max), creator avatars (Valkyrae, NoahJ), interactive trivia, and shoppable 100 Thieves merch in one social VR destination.</li><li><strong>End-to-End Multi-Stakeholder Delivery:</strong> Directed daily technical production sprints with Groove Jones while aligning brand, creative, and talent stakeholders across AT&amp;T, 100 Thieves, and Wasserman.</li></ul></div></div>
+        </div>
+        <div class="media-showcase">
+          <div class="media-tier-label">Virtual World Environments &amp; Live Creator Integration</div>
+          <div class="photo-grid">
+            <div class="photo-item"><img src="att-vr-1.png" alt="100 Thieves Foundations virtual store" /></div>
+            <div class="photo-item"><img src="att-vr-2.png" alt="Central cosmic VRChat hub" /></div>
+            <div class="photo-item"><img src="att-vr-3.png" alt="AT&T x 100 Thieves virtual showroom" /></div>
+            <div class="photo-item"><img src="att-vr-4.png" alt="HBO Max virtual theater Dune screening" /></div>
+            <div class="photo-item"><img src="att-vr-5.png" alt="Aerial hub with Valkyrae and NoahJ feeds" /></div>
+          </div>
+        </div>
+      </article>
+
+      <article id="g2-esports" class="project-block">
+        <div class="project-header">
+          <div class="project-meta-row"><span class="project-index">08 / Herman Miller Gaming</span><span class="project-partners">G2 Esports (Berlin HQ) &bull; Forbes Feature</span></div>
+          <h2>G2 Esports &times; Herman Miller Gaming</h2>
+          <div class="project-role">Role: Partnership Lead (Sourcing, Commercial Negotiation &amp; Deliverable Activation)</div>
+        </div>
+        <div class="copy-grid">
+          <div class="copy-col">
+            <h3>Executive Summary</h3>
+            <p>Headquartered in Berlin, G2 Esports served as Herman Miller Gaming’s flagship entry point into European esports and gaming culture. I sourced, negotiated, and activated multiple long-term renewal agreements with the organization, scaling our year-over-year presence across G2’s global competitive rosters and creator ecosystem. By deploying strategic contract structuring and value-based negotiation tactics tailored to our business objectives, I significantly reduced our partnership rights fees while simultaneously expanding total deliverables—securing prominent logo placement on official G2 pro jerseys, integration across all team content, and co-branded digital activations that funneled G2’s international fanbase into Herman Miller Gaming’s owned channels.</p>
+            <a href="https://forbes.com" target="_blank" rel="noopener" class="external-link-btn">Read Forbes Coverage &rarr;</a>
+          </div>
+          <div class="copy-col"><h3>Key Insights &amp; Impact</h3><div class="insights-box"><ul class="insights-list"><li><strong>Commercial Fee Reduction &amp; Deliverable Expansion:</strong> Restructured multi-year agreements to substantially lower annual rights fees while increasing deliverable volume—maximizing return on partnership spend.</li><li><strong>European Market Beachhead:</strong> Anchored Herman Miller Gaming’s expansion into Berlin and wider EU markets through prominent pro jersey placement, custom product storytelling, and <em>Forbes</em> press coverage.</li><li><strong>Organic Channel &amp; Community Growth:</strong> Leveraged G2’s global social platforms and talent content to consistently grow Herman Miller Gaming’s owned European audience year over year.</li></ul></div></div>
+        </div>
+        <div class="media-showcase">
+          <div class="media-tier-label">LAN Broadcast Placement &amp; Talent Campaigns</div>
+          <div class="photo-grid">
+            <div class="photo-item"><img src="g2-2.png" alt="Live VCT LAN stage G2 jersey" /></div>
+            <div class="photo-item"><img src="g2-3.png" alt="G2 pro talent portrait with custom Embody" /></div>
+            <div class="photo-item"><img src="g2-1.png" alt="G2 Esports talent lifestyle shoot" /></div>
+          </div>
+        </div>
+      </article>
+
+      <article id="t1-chairs" class="project-block">
+        <div class="project-header">
+          <div class="project-meta-row"><span class="project-index">09 / Herman Miller Gaming</span><span class="project-partners">Tarik &bull; Kyedae &bull; iiTzTimmy &bull; Nickmercs &bull; Mande</span></div>
+          <h2>1 of 1 Creator Custom Chairs &times; Herman Miller Gaming</h2>
+          <div class="project-role">Role: Project Lead (Talent Sourcing, Design Facilitation &amp; End-to-End Production)</div>
+        </div>
+        <div class="copy-grid">
